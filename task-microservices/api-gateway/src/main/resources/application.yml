@@ -1,0 +1,109 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:4200"
+              - "http://localhost:1200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+              - PATCH
+            allowedHeaders: "*"
+            exposedHeaders: "Authorization"
+            allowCredentials: true
+      routes:
+        # Auth Service
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+        - id: auth-roles
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/roles/**
+        - id: auth-permissions
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/permissions/**
+
+        # User Service
+        - id: user-service-users
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+        - id: user-service-employees
+          uri: lb://user-service
+          predicates:
+            - Path=/api/employees/**
+
+        # Task Service
+        - id: task-service
+          uri: lb://task-service
+          predicates:
+            - Path=/api/tasks/**
+        - id: task-service-reports
+          uri: lb://task-service
+          predicates:
+            - Path=/api/reports/**
+
+        # Notification Service
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+
+        # KPI Service
+        - id: kpi-service
+          uri: lb://kpi-service
+          predicates:
+            - Path=/api/kpi/**
+
+        # Audit Service
+        - id: audit-service
+          uri: lb://audit-service
+          predicates:
+            - Path=/api/audit-logs/**
+
+        # Payment Service
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+# JWT
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:my-super-secret-key-for-jwt-token-minimum-32-bytes-long}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
+# Zipkin
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG

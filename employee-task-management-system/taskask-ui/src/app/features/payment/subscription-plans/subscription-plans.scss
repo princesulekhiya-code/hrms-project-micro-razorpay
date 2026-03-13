@@ -1,0 +1,98 @@
+.plans-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  
+  h2 {
+    font-size: 2.5rem;
+    color: #1a1f36;
+    margin-bottom: 40px;
+  }
+  
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    align-items: stretch;
+  }
+  
+  .plan-card {
+    background: white;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eef0f5;
+    display: flex;
+    flex-direction: column;
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+      border-color: #3f51b5;
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      color: #3f51b5;
+      margin-top: 0;
+    }
+    
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1a1f36;
+      margin: 20px 0;
+      
+      span {
+        font-size: 1rem;
+        color: #697386;
+        font-weight: 400;
+      }
+    }
+    
+    .description {
+      color: #697386;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    .features {
+      margin-bottom: 40px;
+      text-align: left;
+      flex-grow: 1;
+      
+      .feature-item {
+        margin-bottom: 12px;
+        color: #4f566b;
+        display: flex;
+        align-items: center;
+        
+        .icon-check {
+          color: #10b981;
+          font-weight: bold;
+          margin-right: 10px;
+        }
+      }
+    }
+    
+    .subscribe-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      background-color: #3f51b5;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      
+      &:hover {
+        background-color: #303f9f;
+      }
+    }
+  }
+}
